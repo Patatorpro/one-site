@@ -17,10 +17,10 @@ p{margin:0}
 /* en-tête */
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 5%;border-bottom:1px solid var(--soft)}
 .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:.08em;color:#fff;text-decoration:none}
-nav.main{display:flex;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:500}
+nav.main{order:2;display:flex;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:500}
 nav.main a{padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--light)}
 nav.main a.active,nav.main a:hover{color:#fff;background:var(--soft)}
-.head-right{display:flex;align-items:center;gap:12px}
+.head-right{order:3;display:flex;align-items:center;gap:12px}
 .burger{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 28px;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
 .btn:hover{background:var(--accent-h);color:#fff}
@@ -94,7 +94,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:24px}footer nav a{color:var(--light);
 .steps li{border-top:3px solid var(--accent);padding-top:16px;display:flex;flex-direction:column;gap:6px}
 .steps small{color:#8A8FA8;font-size:13px}.steps b{font-family:'Space Grotesk',sans-serif;font-size:22px}
 @media (max-width:860px){
-  nav.main{display:none;width:100%;flex-direction:column;order:3}
+  nav.main{display:none;width:100%;flex-direction:column;order:4}
   nav.main.open{display:flex}
   .burger{display:flex}
   .head-right .btn{display:none}
