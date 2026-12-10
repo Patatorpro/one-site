@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D17;--panel:#141729;--line:#2A2E47;--soft:#1C1F33;--muted:#A9ADC1;--light:#C7CAD9;--accent:#4F46E5;--accent-h:#4338CA;--accent-t:#A5B4FC;--ink:#0B0D17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:var(--accent-t)}a:hover{color:#C7D2FE}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 5%}
+/* en-tête */
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 5%;border-bottom:1px solid var(--soft)}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:.08em;color:#fff;text-decoration:none}
+nav.main{display:flex;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:500}
+nav.main a{padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--light)}
+nav.main a.active,nav.main a:hover{color:#fff;background:var(--soft)}
+.head-right{display:flex;align-items:center;gap:12px}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 28px;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--accent-h);color:#fff}
+.btn.sm{height:44px;padding:0 20px;font-size:15px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.avatar{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent-t);background:transparent;cursor:pointer}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* pages */
+.page{display:none}.page.on{display:block}
+main{padding:88px 0 96px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-t)}
+.h-xl{font-weight:700;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.02em}
+.h-l{font-weight:700;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.02em}
+.h-m{font-size:clamp(28px,3.4vw,44px)}
+.lead{font-size:19px;line-height:1.6;color:var(--muted);max-width:620px}
+.stack{display:flex;flex-direction:column}
+.row{display:flex;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.card.dashed{background:transparent;border:1.5px dashed var(--line)}
+.card p{color:var(--muted);line-height:1.6}
+.pill{align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--light);font-size:13px;font-weight:600}
+.pill.live{background:#1E1B4B;color:#C7D2FE}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:460px;width:100%}
+.shapes div{aspect-ratio:1;border-radius:28px}
+/* formulaires */
+.form{background:#fff;color:var(--ink);border-radius:24px;padding:44px;display:flex;flex-direction:column;gap:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);width:100%;max-width:480px}
+.form .sub{color:#555B73}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:14px;font-weight:600;color:#1C1F33}
+.input{height:52px;padding:0 16px;border:1.5px solid #D5D8E3;border-radius:12px;font:inherit;font-size:16px;background:#F8F9FC;color:var(--ink);width:100%}
+textarea.input{height:auto;padding:14px 16px;resize:vertical}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+.input.dark{background:var(--bg);border-color:var(--line);color:#fff;height:48px}
+.pwd{position:relative}.pwd .input{padding-right:52px}
+.eye{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:transparent;color:#555B73;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.form a{color:var(--accent);font-weight:600}
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.split>*{flex:1 1 420px;min-width:0}
+.form-col{display:flex;justify-content:center}
+.dots{display:flex;gap:10px}.dots span{width:56px;height:56px;border-radius:16px}
+/* réglages */
+.lang button,.chip{height:44px;padding:0 20px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:transparent;color:var(--light);border:1.5px solid var(--line)}
+.lang button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.color-item{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
+.color-item input{width:44px;height:44px;border:0;padding:0;background:transparent;cursor:pointer;flex:0 0 auto}
+.switch{position:relative;width:60px;height:34px;border-radius:999px;border:0;cursor:pointer;background:var(--line);flex:0 0 auto}
+.switch span{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.switch[aria-checked=true]{background:var(--accent)}.switch[aria-checked=true] span{left:30px}
+/* faq */
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.faq>button{width:100%;min-height:64px;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;border:0;background:transparent;color:#fff;font:inherit;font-size:17px;font-weight:600;text-align:left;cursor:pointer}
+.faq>button span{font-size:22px;color:var(--accent-t)}
+.faq .body{display:none;padding:0 24px 24px;flex-direction:column;gap:14px;color:var(--muted)}
+.faq.open .body{display:flex}
+/* tiroir compte */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20}
+.overlay.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:20px;overflow-y:auto;transform:translateX(100%);transition:transform .25s;z-index:21}
+.drawer.on{transform:none}
+.box{border-radius:18px;background:var(--bg);overflow:hidden}
+.box .line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--soft)}
+.swatches{display:flex;gap:10px}
+.swatches button{width:40px;height:40px;border-radius:50%;cursor:pointer;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.swatches button[aria-pressed=true]{border-color:#fff}
+.danger{margin-top:auto;padding:20px;border-radius:18px;border:1px solid #7F1D1D;background:#1F0F14;display:flex;flex-direction:column;gap:12px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:32px 5%;background:#070811;border-top:1px solid var(--soft);font-size:14px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:24px}footer nav a{color:var(--light);text-decoration:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.steps li{border-top:3px solid var(--accent);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.steps small{color:#8A8FA8;font-size:13px}.steps b{font-family:'Space Grotesk',sans-serif;font-size:22px}
+@media (max-width:860px){
+  nav.main{display:none;width:100%;flex-direction:column;order:3}
+  nav.main.open{display:flex}
+  .burger{display:flex}
+  .head-right .btn{display:none}
+  main{padding:48px 0 64px}
+  .form{padding:28px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="#accueil" class="logo">ONE</a>
+  <div class="head-right">
+    <a href="#connexion" class="btn sm">Se connecter</a>
+    <button class="avatar" type="button" aria-label="Mon compte" data-open-drawer>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    </button>
+    <button class="icon-btn burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" id="burger">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="main" id="nav" aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a>
+    <a href="#nos-sites">Nos sites</a>
+    <a href="#informations">Informations</a>
+    <a href="#contact">Nous contacter</a>
+    <a href="#reglages">Réglages</a>
+  </nav>
+</header>
+
+<!-- ACCUEIL -->
+<section class="page" id="accueil">
+  <main class="wrap">
+    <div class="split" style="padding-bottom:80px">
+      <div class="stack" style="gap:28px">
+        <span class="pill live" style="background:transparent;border:1px solid var(--line);color:var(--accent-t)">Association ONE</span>
+        <h1 class="h-xl">Apprendre, créer, innover ensemble.</h1>
+        <p class="lead">ONE réunit des projets informatiques et technologiques : intelligence artificielle, jeux vidéo et création numérique.</p>
+        <div class="row" style="gap:12px">
+          <a class="btn" href="#nos-sites">Découvrir nos sites</a>
+          <a class="btn ghost" href="#informations">Nous rejoindre</a>
+        </div>
+      </div>
+      <div class="shapes" aria-hidden="true">
+        <div style="background:#4F46E5"></div><div style="border-radius:50%;border:3px solid #4F46E5"></div><div style="background:#1C1F33"></div>
+        <div style="border-radius:50%;background:#1C1F33"></div><div style="background:#fff"></div><div style="border-radius:28px 28px 28px 0;background:#4F46E5"></div>
+        <div style="border:3px solid #2A2E47"></div><div style="border-radius:0 28px 28px 28px;background:#A5B4FC"></div><div style="border-radius:50%;background:#4F46E5"></div>
+      </div>
+    </div>
+    <div class="stack" style="gap:32px">
+      <div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px">
+        <h2 class="h-m">Nos sites internet</h2>
+        <a href="#nos-sites" style="font-weight:600;text-decoration:none">Voir tous les projets →</a>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="row" style="justify-content:space-between;align-items:center"><span style="width:48px;height:48px;border-radius:14px;background:#4F46E5"></span><span class="pill live">En développement</span></div>
+          <h3 style="font-size:26px">ONE-AI</h3>
+          <p>Le développement d'une intelligence artificielle.</p>
+          <a class="btn sm" style="align-self:flex-start;margin-top:auto" href="https://ai-school-3.onrender.com" target="_blank" rel="noopener">Découvrir</a>
+        </article>
+        <article class="card">
+          <div class="row" style="justify-content:space-between;align-items:center"><span style="width:48px;height:48px;border-radius:50%;border:3px solid #4F46E5"></span><span class="pill">Bientôt</span></div>
+          <h3 style="font-size:26px">ONE-Game</h3>
+          <p>La création de jeux vidéo.</p>
+        </article>
+        <article class="card dashed">
+          <div class="row" style="justify-content:space-between;align-items:center"><span style="width:48px;height:48px;border-radius:14px;border:2px dashed #555B73"></span><span class="pill">Bientôt</span></div>
+          <h3 style="font-size:26px">À venir</h3>
+          <p>De nouveaux projets rejoindront l'écosystème ONE.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- NOS SITES -->
+<section class="page" id="nos-sites">
+  <main class="wrap stack" style="gap:56px">
+    <div class="stack" style="gap:16px">
+      <span class="eyebrow">Nos sites</span>
+      <h1 class="h-l">Nos projets</h1>
+      <p class="lead">Les projets développés au sein de ONE.</p>
+    </div>
+    <div class="stack" style="gap:20px">
+      <article class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:40px;border-radius:28px;padding:40px">
+        <div aria-hidden="true" class="display" style="width:160px;height:160px;border-radius:32px;background:#4F46E5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:44px">AI</div>
+        <div class="stack" style="flex:1 1 300px;gap:12px">
+          <span class="pill live">En développement</span>
+          <h2 style="font-size:36px">ONE-AI</h2>
+          <p style="font-size:17px">Le développement d'une intelligence artificielle.</p>
+        </div>
+        <a class="btn" href="https://ai-school-3.onrender.com" target="_blank" rel="noopener">Découvrir →</a>
+      </article>
+      <div class="grid">
+        <article class="card" style="flex-direction:row;align-items:center;gap:28px;border-radius:28px">
+          <div aria-hidden="true" class="display" style="flex:0 0 auto;width:104px;height:104px;border-radius:50%;border:3px solid #4F46E5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#A5B4FC">GAME</div>
+          <div class="stack" style="gap:10px"><span class="pill">Bientôt</span><h2 style="font-size:28px">ONE-Game</h2><p>La création de jeux vidéo.</p></div>
+        </article>
+        <article class="card dashed" style="flex-direction:row;align-items:center;gap:28px;border-radius:28px">
+          <div aria-hidden="true" style="flex:0 0 auto;width:104px;height:104px;border-radius:28px;border:2px dashed #555B73;display:flex;align-items:center;justify-content:center;font-size:40px;color:#8A8FA8">+</div>
+          <div class="stack" style="gap:10px"><span class="pill">Bientôt</span><h2 style="font-size:28px">À venir</h2><p>De nouveaux projets rejoindront progressivement l'écosystème ONE.</p></div>
+        </article>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- INFORMATIONS -->
+<section class="page" id="informations">
+  <main class="wrap stack" style="gap:88px">
+    <div class="row" style="gap:48px;align-items:flex-end">
+      <div class="stack" style="flex:1 1 480px;gap:16px">
+        <span class="eyebrow">Informations</span>
+        <h1 class="h-l">À propos de ONE</h1>
+        <p class="lead">ONE est une association tournée vers les projets informatiques et technologiques, centrés sur l'apprentissage, la découverte et la création.</p>
+      </div>
+      <div class="stack" style="flex:1 1 300px;background:#4F46E5;border-radius:24px;padding:32px;gap:10px">
+        <h2 style="font-size:24px">Notre objectif</h2>
+        <p style="font-size:17px;color:#E0E7FF">Apprendre, expérimenter et progresser à travers des projets concrets.</p>
+      </div>
+    </div>
+    <div class="stack" style="gap:28px">
+      <h2 class="h-m">Nos domaines d'activité</h2>
+      <div class="grid">
+        <article class="card"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg><h3 style="font-size:24px">Informatique</h3><p>Programmation, logiciels, intelligence artificielle et développement web.</p></article>
+        <article class="card"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><h3 style="font-size:24px">Technologie</h3><p>Expérimentation et solutions innovantes.</p></article>
+        <article class="card"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 13h4M9 11v4M15 12h.01M18 14h.01"/></svg><h3 style="font-size:24px">Création numérique</h3><p>Jeux vidéo, applications et autres projets numériques.</p></article>
+      </div>
+    </div>
+    <div class="stack" style="gap:32px">
+      <div class="stack" style="gap:12px;max-width:760px">
+        <h2 class="h-m">Notre vision</h2>
+        <p style="font-size:17px;line-height:1.7;color:var(--muted)">À court terme, développer une intelligence artificielle et des jeux vidéo. À plus long terme, faire évoluer l'association vers une structure capable de porter des projets à l'international.</p>
+      </div>
+      <ol class="steps">
+        <li><small>01</small><b>Apprendre</b></li><li><small>02</small><b>Créer</b></li><li><small>03</small><b>Développer</b></li><li><small>04</small><b>Innover</b></li><li style="border-color:#A5B4FC"><small>05</small><b>Horizon mondial</b></li>
+      </ol>
+    </div>
+    <div class="row" style="align-items:center;justify-content:space-between;gap:24px;background:#fff;color:var(--ink);border-radius:28px;padding:48px">
+      <div class="stack" style="flex:1 1 380px;gap:10px">
+        <h2 style="font-size:36px">Rejoindre ONE</h2>
+        <p style="font-size:17px;color:#555B73">Toute personne motivée peut rejoindre l'association, selon ses compétences et ses envies.</p>
+      </div>
+      <a class="btn" href="#contact">Nous rejoindre</a>
+    </div>
+  </main>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact">
+  <main class="wrap split" style="align-items:flex-start">
+    <div class="stack" style="gap:20px">
+      <span class="eyebrow">Nous contacter</span>
+      <h1 class="h-l">Contacter ONE</h1>
+      <p class="lead">Une question ou un problème ? Envoie-nous un message et nous te répondrons par e-mail.</p>
+    </div>
+    <div class="form-col">
+      <form class="form" onsubmit="event.preventDefault()">
+        <div class="field"><label for="c-email">Ton adresse e-mail</label><input class="input" id="c-email" type="email" autocomplete="email" placeholder="toi@exemple.fr"></div>
+        <div class="field"><label for="c-sujet">Sujet</label><input class="input" id="c-sujet" type="text"></div>
+        <div class="field"><label for="c-msg">Ton message</label><textarea class="input" id="c-msg" rows="6"></textarea></div>
+        <button class="btn" type="submit">Envoyer mon message</button>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- RÉGLAGES -->
+<section class="page" id="reglages">
+  <main class="wrap stack" style="max-width:960px;gap:24px">
+    <div class="stack" style="gap:12px;margin-bottom:16px">
+      <h1 class="h-l">Réglages</h1>
+      <p style="font-size:18px;color:var(--muted)">Personnalise ton expérience sur ONE.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center;gap:16px">
+        <div class="stack" style="gap:6px"><h2 style="font-size:24px">Apparence</h2><p>Personnalise les couleurs du site.</p></div>
+        <button class="btn sm ghost" type="button" id="reset-colors">Réinitialiser l'apparence</button>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px" id="colors"></div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:24px">Langue</h2>
+      <div class="row lang" role="radiogroup" aria-label="Langue" style="gap:8px">
+        <button type="button" role="radio" aria-checked="true">Français</button>
+        <button type="button" role="radio" aria-checked="false">English</button>
+        <button type="button" role="radio" aria-checked="false">Deutsch</button>
+        <button type="button" role="radio" aria-checked="false">中文</button>
+      </div>
+    </div>
+    <div class="card" style="flex-direction:row;justify-content:space-between;align-items:center">
+      <div class="stack" style="gap:6px"><h2 style="font-size:24px">Animations</h2><p>Animations d'arrière-plan</p></div>
+      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Animations d'arrière-plan" onclick="this.setAttribute('aria-checked', this.getAttribute('aria-checked')!=='true')"><span></span></button>
+    </div>
+    <div class="grid" style="gap:24px">
+      <div class="card"><h2 style="font-size:24px">Compte</h2><a class="btn sm" style="align-self:flex-start" href="#connexion">Se connecter</a></div>
+      <div class="card" style="gap:8px"><h2 style="font-size:24px;margin-bottom:8px">À propos</h2><p style="color:var(--light)">ONE · version 1.0</p><p>© 2026 ONE · Tous droits réservés</p></div>
+    </div>
+  </main>
+</section>
+
+<!-- CONNEXION -->
+<section class="page" id="connexion">
+  <main class="wrap split">
+    <div class="stack" style="gap:28px">
+      <div class="dots" aria-hidden="true"><span style="background:#4F46E5"></span><span style="border-radius:50%;border:2px solid #4F46E5"></span><span style="background:#1C1F33"></span></div>
+      <p class="display h-xl">Un compte.<br>Tous vos sites ONE.</p>
+      <p class="lead" style="max-width:440px">Retrouvez votre espace en un instant, depuis n'importe quel site ONE.</p>
+    </div>
+    <div class="form-col">
+      <form class="form" onsubmit="event.preventDefault()">
+        <div class="stack" style="gap:8px"><h1 style="font-size:34px;font-weight:700">Se connecter</h1><p class="sub">Connectez-vous à votre compte ONE.</p></div>
+        <div class="field"><label for="l-email">Adresse e-mail</label><input class="input" id="l-email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></div>
+        <div class="field"><label for="l-pwd">Mot de passe</label>
+          <div class="pwd"><input class="input" id="l-pwd" type="password" autocomplete="current-password"><button class="eye" type="button" aria-label="Afficher le mot de passe" data-eye="l-pwd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        </div>
+        <button class="btn" type="submit">Se connecter</button>
+        <div style="height:1px;background:#E6E8EF"></div>
+        <p class="sub" style="text-align:center;font-size:15px">Vous n'avez pas encore de compte ? <a href="#inscription">Créer un compte</a></p>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- INSCRIPTION -->
+<section class="page" id="inscription">
+  <main class="wrap stack" style="gap:80px">
+    <div class="split">
+      <div class="stack" style="gap:24px">
+        <div class="dots" aria-hidden="true"><span style="background:#4F46E5"></span><span style="border-radius:50%;border:2px solid #4F46E5"></span><span style="background:#1C1F33"></span></div>
+        <p class="display h-xl" style="font-size:clamp(40px,5vw,60px)">Rejoins l'écosystème ONE.</p>
+        <p class="lead" style="max-width:440px">Un seul compte pour ONE-AI, ONE-Game et les projets à venir.</p>
+      </div>
+      <div class="form-col">
+        <form class="form" onsubmit="event.preventDefault()">
+          <div class="stack" style="gap:8px"><h1 style="font-size:34px;font-weight:700">Créer un compte</h1><p class="sub">Rejoins l'écosystème ONE.</p></div>
+          <div class="field"><label for="i-email">Adresse e-mail</label><input class="input" id="i-email" type="email" autocomplete="email" placeholder="toi@exemple.fr"></div>
+          <div class="field"><label for="i-pwd">Mot de passe</label><input class="input" id="i-pwd" type="password" autocomplete="new-password"></div>
+          <div class="field"><label for="i-pwd2">Confirmer le mot de passe</label><input class="input" id="i-pwd2" type="password" autocomplete="new-password"></div>
+          <button class="btn" type="submit">Créer mon compte</button>
+          <a href="#aide" style="align-self:center;font-size:15px" onclick="document.getElementById('aide').scrollIntoView({behavior:'smooth'});return false">Besoin d'aide ?</a>
+        </form>
+      </div>
+    </div>
+    <div class="stack" id="aide" style="gap:24px">
+      <h2 style="font-size:36px">Besoin d'aide ?</h2>
+      <div class="stack" style="gap:12px">
+        <div class="faq open"><button type="button" aria-expanded="true">Comment créer mon compte ?<span aria-hidden="true">−</span></button><div class="body"><p>Saisis ton adresse e-mail et un mot de passe, confirme-le, puis valide.</p></div></div>
+        <div class="faq"><button type="button" aria-expanded="false">Mot de passe oublié<span aria-hidden="true">+</span></button><div class="body"><p>Saisis ton adresse e-mail pour recevoir un lien de réinitialisation.</p>
+          <div class="row" style="gap:10px;align-items:flex-end"><div class="field" style="flex:1 1 260px"><label for="r-email" style="color:var(--light)">Adresse e-mail</label><input class="input dark" id="r-email" type="email"></div><button class="btn sm" type="button" style="height:48px">Réinitialiser mon mot de passe</button></div></div></div>
+        <div class="faq"><button type="button" aria-expanded="false">Problème avec mon adresse e-mail<span aria-hidden="true">+</span></button><div class="body"><p>Vérifie l'orthographe de ton adresse, qu'elle est valide et qu'elle peut recevoir des messages. Si le problème persiste, contacte ONE.</p></div></div>
+        <div class="faq"><button type="button" aria-expanded="false">Contacter ONE<span aria-hidden="true">+</span></button><div class="body"><p>Écris-nous via le formulaire de contact.</p><a href="#contact" style="font-weight:600">Accéder au formulaire →</a></div></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<footer>
+  <div class="row" style="align-items:center;gap:16px"><span class="logo" style="font-size:20px">ONE</span><span>© 2026 ONE · Tous droits réservés</span></div>
+  <nav aria-label="Liens légaux"><a href="#">Mentions légales</a><a href="#">Politique de confidentialité</a><a href="#contact">Nous contacter</a></nav>
+</footer>
+
+<!-- PANNEAU MON COMPTE -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Mon compte">
+  <div class="row" style="justify-content:space-between;align-items:center"><h2 style="font-size:26px">Mon compte</h2><button class="icon-btn" type="button" aria-label="Fermer" id="close-drawer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="box">
+    <div class="line"><span>Modifier mon e-mail</span><button class="btn sm ghost" type="button" style="height:40px;padding:0 16px">Modifier</button></div>
+    <div class="line"><span>Modifier mon mot de passe</span><button class="btn sm ghost" type="button" style="height:40px;padding:0 16px">Modifier</button></div>
+    <div class="stack" style="gap:12px;padding:16px 20px"><span>Couleur du cercle</span><div class="swatches" id="swatches"></div></div>
+  </div>
+  <button class="btn ghost" type="button" style="height:52px">Se déconnecter</button>
+  <div class="danger">
+    <strong style="color:#FCA5A5">Supprimer mon compte</strong>
+    <p style="font-size:14px;color:#E7C4C4">Ton compte sera supprimé définitivement.</p>
+    <button class="btn sm" type="button" style="background:#DC2626">Supprimer définitivement</button>
+  </div>
+</aside>
+
+<script>
+// Navigation entre pages (#accueil, #nos-sites, ...)
+const pages = ['accueil','nos-sites','informations','contact','reglages','connexion','inscription'];
+function show(){
+  let id = location.hash.slice(1);
+  if(!pages.includes(id)) id = 'accueil';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === id));
+  document.querySelectorAll('nav.main a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  document.getElementById('nav').classList.remove('open');
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', show); show();
+
+// Menu mobile
+document.getElementById('burger').onclick = e => {
+  const open = document.getElementById('nav').classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', open);
+};
+
+// Afficher le mot de passe
+document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => {
+  const i = document.getElementById(b.dataset.eye);
+  i.type = i.type === 'password' ? 'text' : 'password';
+  b.setAttribute('aria-label', i.type === 'password' ? 'Afficher le mot de passe' : 'Masquer le mot de passe');
+});
+
+// FAQ
+document.querySelectorAll('.faq > button').forEach(b => b.onclick = () => {
+  const f = b.parentElement, open = !f.classList.contains('open');
+  document.querySelectorAll('.faq').forEach(x => { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded','false'); x.querySelector('button span').textContent = '+'; });
+  if(open){ f.classList.add('open'); b.setAttribute('aria-expanded','true'); b.querySelector('span').textContent = '−'; }
+});
+
+// Langue
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.lang button').forEach(x => x.setAttribute('aria-checked', x === b));
+});
+
+// Couleurs du site (Réglages)
+const colorDefs = [
+  ['--bg','Couleur de fond','Arrière-plan principal','#0B0D17'],
+  ['--panel','Couleur secondaire','Menus et accents','#141729'],
+  ['--accent','Couleur des boutons','Éléments interactifs','#4F46E5'],
+  ['--text','Couleur du texte','Texte principal','#FFFFFF'],
+  ['--btn-text','Texte des boutons','Texte dans les boutons','#FFFFFF']
+];
+const colorsBox = document.getElementById('colors');
+colorDefs.forEach(([v,label,hint,def]) => {
+  const l = document.createElement('label'); l.className = 'color-item';
+  l.innerHTML = `<input type="color" value="${def}" data-var="${v}"><span class="stack"><b style="font-size:15px">${label}</b><small style="color:var(--muted)">${hint}</small></span>`;
+  colorsBox.appendChild(l);
+});
+function applyColor(v,c){
+  if(v==='--text') document.body.style.color = c;
+  else if(v==='--btn-text') document.querySelectorAll('.btn').forEach(b => b.style.color = c);
+  else { document.documentElement.style.setProperty(v,c); if(v==='--bg') document.body.style.background = c; }
+}
+colorsBox.addEventListener('input', e => applyColor(e.target.dataset.var, e.target.value));
+document.getElementById('reset-colors').onclick = () => colorsBox.querySelectorAll('input').forEach((i,n) => { i.value = colorDefs[n][3]; applyColor(colorDefs[n][0], colorDefs[n][3]); });
+
+// Panneau Mon compte
+const drawer = document.getElementById('drawer'), overlay = document.getElementById('overlay');
+const toggleDrawer = on => { drawer.classList.toggle('on', on); overlay.classList.toggle('on', on); };
+document.querySelector('[data-open-drawer]').onclick = () => toggleDrawer(true);
+document.getElementById('close-drawer').onclick = overlay.onclick = () => toggleDrawer(false);
+
+// Couleur du cercle
+const sw = document.getElementById('swatches');
+[['#4F46E5','Indigo'],['#0EA5E9','Bleu ciel'],['#14B8A6','Turquoise'],['#F59E0B','Ambre'],['#EC4899','Rose'],['#FFFFFF','Blanc']].forEach(([c,name],i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', i===0);
+  b.onclick = () => { sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); document.querySelector('.avatar').style.borderColor = c; };
+  sw.appendChild(b);
+});
+</script>
+</body>
+</html>
